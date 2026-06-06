@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    ```
+    <title>My Registrations</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        body{
+            background:#f4f7fc;
+        }
+
+        .header{
+            background:linear-gradient(135deg,#0d6efd,#4f46e5);
+            color:white;
+            padding:30px;
+            border-radius:20px;
+            margin-top:20px;
+        }
+
+        .card{
+            border:none;
+            border-radius:20px;
+        }
+
+    </style>
+    ```
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+
+    ```
+    <div class="container">
+
+        <a class="navbar-brand"
+           href="/student/dashboard">
+
+            Student Dashboard
+
+        </a>
+
+        <a href="/student/logout"
+           class="btn btn-danger">
+
+            Logout
+
+        </a>
+
+    </div>
+    ```
+
+</nav>
+
+<div class="container">
+
+    ```
+    <div class="header">
+
+        <h2>
+
+            <i class="fa-solid fa-list"></i>
+
+            My Registrations
+
+        </h2>
+
+        <p>
+
+            Welcome,
+            <span th:text="${studentName}"></span>
+
+        </p>
+
+    </div>
+
+    <div class="card shadow mt-4">
+
+        <div class="card-body">
+
+            <table class="table table-hover">
+
+                <thead class="table-dark">
+
+                <tr>
+                    <th>Event Name</th>
+                    <th>Venue</th>
+                    <th>Date</th>
+                    <th>Your Name</th>
+                    <th>Email</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="registration : ${registrations}">
+
+                    <td th:text="${registration.event.eventName}"></td>
+
+                    <td th:text="${registration.event.venue}"></td>
+
+                    <td th:text="${registration.event.eventDate}"></td>
+
+                    <td th:text="${registration.studentName}"></td>
+
+                    <td th:text="${registration.email}"></td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+    ```
+
+</div>
+
+</body>
+</html>

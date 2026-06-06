@@ -1,0 +1,11 @@
+POST http://localhost:8080/events
+Content-Type: application/json
+
+{
+  "eventName": "Java Workshop",
+  "description": "Spring Boot Training",
+  "venue": "Seminar Hall",
+  "eventDate": "2026-06-15",
+  "totalSeats": 100,
+  "availableSeats": 100
+}
